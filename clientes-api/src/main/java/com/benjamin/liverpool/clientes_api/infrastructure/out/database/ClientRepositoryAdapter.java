@@ -5,6 +5,7 @@ import com.benjamin.liverpool.clientes_api.domain.ports.out.ClientRepositoryPort
 import com.benjamin.liverpool.clientes_api.infrastructure.out.database.entities.ClientEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;

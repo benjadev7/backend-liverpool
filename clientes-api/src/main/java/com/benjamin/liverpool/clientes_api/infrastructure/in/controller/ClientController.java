@@ -74,9 +74,10 @@ public class ClientController {
         List<Map<String, Object>> userList = clientUserCase.findAll().stream()
                 .map(u -> {
                     Map<String, Object> mapRes = new HashMap<>();
-                    mapRes.put("id", u.getId());
+                    mapRes.put("_id", u.getId());
                     mapRes.put("email", u.getEmail());
                     mapRes.put("name", u.getName());
+                    mapRes.put("userId", u.getUserId());
                     return mapRes;
                 })
                 .toList();

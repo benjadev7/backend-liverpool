@@ -1,0 +1,23 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: entregas-api
+
+  data:
+    mongodb:
+      uri: mongodb://benjaother:ch4ng3it2026@localhost:27017/pedidos_db?authSource=admin
+      auto-index-creation: true
+
+
+app:
+  api:
+    api-url: https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
+
+logging:
+  level:
+    org.springframework.data.mongodb: DEBUG
+    org.mongodb.driver: DEBUG
