@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+
+  mongodb:
+    image: mongo:8.2
+    container_name: liverpool-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: benjaother
+      MONGO_INITDB_ROOT_PASSWORD: ch4ng3it2026
+      MONGO_INITDB_DATABASE: pedidos_db
+    volumes:
+      - ./mongo_data:/data/db
+    networks:
+      - liverpool-network
+
+#  api-backend:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    container_name: liverpool-backend-api
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      - mongodb
+#    environment:
+#      - SPRING_DATA_MONGODB_URI=mongodb://benjaother:ch4ng3it2026@mongodb:27017/pedidos_db?authSource=admin
+#      - MOCK_API_BASE_URL=https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
+#    networks:
+#      - liverpool-network
+
+volumes:
+  mongo_data:
+
+networks:
+  liverpool-network:
+    driver: bridge
