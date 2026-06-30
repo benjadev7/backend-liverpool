@@ -1,6 +1,6 @@
 package com.benjamin.liverpool.entregas_api.infrastructure.in.controller.exceptions;
 
-import com.benjamin.liverpool.entregas_api.domain.DeliveryException;
+import com.benjamin.liverpool.entregas_api.domain.exceptions.DeliveryException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

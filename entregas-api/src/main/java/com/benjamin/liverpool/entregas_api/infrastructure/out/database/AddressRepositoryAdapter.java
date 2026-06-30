@@ -1,6 +1,6 @@
 package com.benjamin.liverpool.entregas_api.infrastructure.out.database;
 
-import com.benjamin.liverpool.entregas_api.domain.DeliveryException;
+import com.benjamin.liverpool.entregas_api.domain.exceptions.DeliveryException;
 import com.benjamin.liverpool.entregas_api.domain.models.Delivery;
 import com.benjamin.liverpool.entregas_api.domain.ports.out.AddressRepositoryPort;
 import com.benjamin.liverpool.entregas_api.infrastructure.out.database.entities.AddressEntity;

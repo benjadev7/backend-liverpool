@@ -27,11 +27,4 @@ public class ApiClientImpl implements ApiClient {
         return this.webClient.get().uri("/pedidos")
                 .retrieve().bodyToFlux(OrderResponse.class).collectList().block();
     }
-
-    @Override
-    public List<ItemResponse> fetchItems() {
-        return this.webClient.get().uri("/items")
-                .retrieve().bodyToFlux(ItemResponse.class).collectList().block();
-    }
-
 }

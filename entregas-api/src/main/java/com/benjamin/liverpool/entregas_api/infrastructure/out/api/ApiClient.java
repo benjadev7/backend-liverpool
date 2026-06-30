@@ -8,5 +8,4 @@ import java.util.List;
 
 public interface ApiClient {
     List<OrderResponse> fetchOrders();
-    public List<ItemResponse> fetchItems();
 }
