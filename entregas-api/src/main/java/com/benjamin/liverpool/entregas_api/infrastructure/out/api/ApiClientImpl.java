@@ -1,6 +1,6 @@
 package com.benjamin.liverpool.entregas_api.infrastructure.out.api;
 
-import com.benjamin.liverpool.entregas_api.infrastructure.out.api.dto.ItemResponse;
+import com.benjamin.liverpool.entregas_api.domain.ports.out.ApiClient;
 import com.benjamin.liverpool.entregas_api.infrastructure.out.api.dto.OrderResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

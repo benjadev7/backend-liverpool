@@ -1,5 +1,6 @@
 package com.benjamin.liverpool.clientes_api.infrastructure.out.api;
 
+import com.benjamin.liverpool.clientes_api.domain.ports.out.ApiClient;
 import com.benjamin.liverpool.clientes_api.infrastructure.out.api.dto.ItemResponse;
 import com.benjamin.liverpool.clientes_api.infrastructure.out.api.dto.OrderResponse;
 import lombok.extern.slf4j.Slf4j;

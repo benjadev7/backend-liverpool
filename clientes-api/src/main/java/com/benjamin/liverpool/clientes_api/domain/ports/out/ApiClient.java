@@ -1,4 +1,4 @@
-package com.benjamin.liverpool.clientes_api.infrastructure.out.api;
+package com.benjamin.liverpool.clientes_api.domain.ports.out;
 
 import com.benjamin.liverpool.clientes_api.infrastructure.out.api.dto.ItemResponse;
 import com.benjamin.liverpool.clientes_api.infrastructure.out.api.dto.OrderResponse;

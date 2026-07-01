@@ -4,6 +4,8 @@ import com.benjamin.liverpool.entregas_api.application.services.DeliveryService;
 import com.benjamin.liverpool.entregas_api.domain.models.Delivery;
 import com.benjamin.liverpool.entregas_api.domain.ports.in.DeliveryUserCase;
 import com.benjamin.liverpool.entregas_api.infrastructure.in.dto.DeliveryRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -20,9 +22,11 @@ import java.util.List;
 @RequestMapping(path = "/api/v1/entregas")
 @RequiredArgsConstructor
 @Validated
+@Tag(name = "Entregas", description = "Gestión de direcciones de entrega asociadas a pedidos")
 public class DeliveriesController {
     private final DeliveryUserCase deliveryUserCase;
 
+    @Operation(summary = "Registrar una dirección de entrega para un pedido")
     @PostMapping
     public ResponseEntity<?> createDelivery(
             @RequestBody
@@ -40,6 +44,7 @@ public class DeliveriesController {
         return ResponseEntity.status(HttpStatus.CREATED).body(deliveryCreated);
     }
 
+    @Operation(summary = "Buscar direcciones de entrega de un usuario")
     @GetMapping(path = "/user/{userId}")
     public ResponseEntity<?> searchAddress(
             @PathVariable(name = "userId")
@@ -52,6 +57,7 @@ public class DeliveriesController {
         return ResponseEntity.ok().body(addresses);
     }
 
+    @Operation(summary = "Eliminar una dirección de entrega")
     @DeleteMapping(path = "/{addressId}")
     public ResponseEntity<?> deleteAddress(
             @PathVariable(name = "addressId")

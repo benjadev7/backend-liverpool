@@ -4,7 +4,7 @@ import com.benjamin.liverpool.entregas_api.application.services.DeliveryService;
 import com.benjamin.liverpool.entregas_api.domain.ports.in.DeliveryUserCase;
 import com.benjamin.liverpool.entregas_api.domain.ports.out.ClientRepositoryPort;
 import com.benjamin.liverpool.entregas_api.domain.ports.out.AddressRepositoryPort;
-import com.benjamin.liverpool.entregas_api.infrastructure.out.api.ApiClient;
+import com.benjamin.liverpool.entregas_api.domain.ports.out.ApiClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

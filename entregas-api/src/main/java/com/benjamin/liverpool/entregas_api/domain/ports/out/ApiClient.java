@@ -1,7 +1,6 @@
-package com.benjamin.liverpool.entregas_api.infrastructure.out.api;
+package com.benjamin.liverpool.entregas_api.domain.ports.out;
 
 
-import com.benjamin.liverpool.entregas_api.infrastructure.out.api.dto.ItemResponse;
 import com.benjamin.liverpool.entregas_api.infrastructure.out.api.dto.OrderResponse;
 
 import java.util.List;

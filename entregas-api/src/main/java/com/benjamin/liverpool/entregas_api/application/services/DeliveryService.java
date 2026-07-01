@@ -6,7 +6,7 @@ import com.benjamin.liverpool.entregas_api.domain.models.Delivery;
 import com.benjamin.liverpool.entregas_api.domain.ports.in.DeliveryUserCase;
 import com.benjamin.liverpool.entregas_api.domain.ports.out.ClientRepositoryPort;
 import com.benjamin.liverpool.entregas_api.domain.ports.out.AddressRepositoryPort;
-import com.benjamin.liverpool.entregas_api.infrastructure.out.api.ApiClient;
+import com.benjamin.liverpool.entregas_api.domain.ports.out.ApiClient;
 import com.benjamin.liverpool.entregas_api.infrastructure.out.api.dto.OrderResponse;
 import org.springframework.http.HttpStatus;
 

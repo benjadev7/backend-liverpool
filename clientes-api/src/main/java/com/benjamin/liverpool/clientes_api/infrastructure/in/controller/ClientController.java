@@ -2,6 +2,8 @@ package com.benjamin.liverpool.clientes_api.infrastructure.in.controller;
 
 import com.benjamin.liverpool.clientes_api.domain.models.Client;
 import com.benjamin.liverpool.clientes_api.domain.ports.in.ClientUserCase;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -19,9 +21,13 @@ import java.util.Map;
 @RequestMapping(path = "/api/v1/clientes")
 @RequiredArgsConstructor
 @Validated
+@Tag(name = "Clientes", description = "Creación, consulta y actualización de clientes")
 public class ClientController {
     private final ClientUserCase clientUserCase;
 
+    @Operation(summary = "Obtener un cliente por id",
+            description = "Retorna el cliente junto con el campo 'orders' calculado a partir de los "
+                    + "pedidos asociados a su userId.")
     @GetMapping(path = "/{id}")
     public ResponseEntity<?> getClients(
             @PathVariable(name = "id") String idUser
@@ -32,6 +38,7 @@ public class ClientController {
         return ResponseEntity.status(HttpStatus.OK).body(clientFound);
     }
 
+    @Operation(summary = "Crear un cliente")
     @PostMapping
     public ResponseEntity<?> createClient(
             @RequestBody @Valid Client clientRequest
@@ -42,6 +49,7 @@ public class ClientController {
                 .body(clientSaved);
     }
 
+    @Operation(summary = "Actualizar un cliente existente")
     @PutMapping(path = "/{id}")
     public ResponseEntity<?> updateClient(
             @PathVariable(name = "id")
@@ -57,6 +65,7 @@ public class ClientController {
                 .body(clientUpdated);
     }
 
+    @Operation(summary = "Eliminar un cliente por id")
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<?> deleteClient(
             @PathVariable(name = "id")
@@ -69,6 +78,7 @@ public class ClientController {
         return ResponseEntity.status(HttpStatus.OK).body(clientDeleted);
     }
 
+    @Operation(summary = "Listar todos los clientes")
     @GetMapping
     public ResponseEntity<?> findAll() {
         List<Map<String, Object>> userList = clientUserCase.findAll().stream()
