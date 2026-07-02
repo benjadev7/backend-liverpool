@@ -1,0 +1,3 @@
+app:
+  api:
+    api-url: http://localhost:0
