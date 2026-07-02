@@ -16,21 +16,66 @@ services:
       - ./mongo_data:/data/db
     networks:
       - liverpool-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh -u benjaother -p ch4ng3it2026 --authenticationDatabase admin --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
-#  api-backend:
-#    build:
-#      context: .
-#      dockerfile: Dockerfile
-#    container_name: liverpool-backend-api
-#    ports:
-#      - "8080:8080"
-#    depends_on:
-#      - mongodb
-#    environment:
-#      - SPRING_DATA_MONGODB_URI=mongodb://benjaother:ch4ng3it2026@mongodb:27017/pedidos_db?authSource=admin
-#      - MOCK_API_BASE_URL=https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
-#    networks:
-#      - liverpool-network
+  clientes-api:
+    build:
+      context: ./clientes-api
+      dockerfile: Dockerfile
+    container_name: liverpool-clientes-api
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATA_MONGODB_URI=mongodb://benjaother:ch4ng3it2026@mongodb:27017/pedidos_db?authSource=admin
+      - APP_API_API_URL=https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
+    networks:
+      - liverpool-network
+
+  pedidos-api:
+    build:
+      context: ./pedidos-api
+      dockerfile: Dockerfile
+    container_name: liverpool-pedidos-api
+    restart: always
+    ports:
+      - "8082:8082"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATA_MONGODB_URI=mongodb://benjaother:ch4ng3it2026@mongodb:27017/pedidos_db?authSource=admin
+      - APP_API_API_URL=https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
+    networks:
+      - liverpool-network
+
+  entregas-api:
+    build:
+      context: ./entregas-api
+      dockerfile: Dockerfile
+    container_name: liverpool-entregas-api
+    restart: always
+    ports:
+      - "8081:8081"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATA_MONGODB_URI=mongodb://benjaother:ch4ng3it2026@mongodb:27017/pedidos_db?authSource=admin
+      - APP_API_API_URL=https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1
+    networks:
+      - liverpool-network
 
 volumes:
   mongo_data:

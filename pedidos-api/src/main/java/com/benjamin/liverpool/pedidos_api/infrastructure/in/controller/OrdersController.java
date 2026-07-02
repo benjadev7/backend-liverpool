@@ -36,7 +36,7 @@ public class OrdersController {
         return ResponseEntity.ok().body(orders);
     }
 
-    @Operation(summary = "Buscar pedidos por texto libre (type-ahead)",
+    @Operation(summary = "Buscar pedidos por texto",
             description = "Filtra pedidos por orderRef, orderStatus o storeName, y también por el "
                     + "displayName de sus items. La búsqueda ignora acentos, mayúsculas, comas y "
                     + "tolera errores mínimos de ortografía.")
